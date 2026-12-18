@@ -35,22 +35,10 @@ BugTrace AI assists maintainers by automating this first pass. It is a triage as
 
 ## 4. System Architecture
 
-![LangGraph architecture](langgraph_structure.png)
+BugTrace AI uses a Conditional Router and Retry Graph
+implemented using LangGraph.
 
-```mermaid
-flowchart TD
-    S([Start]) --> A[classify]
-    A -->|crash| B[crash_search]
-    A -->|wrong_behavior or platform| C[symbol_search]
-    A -->|not_a_bug| F[draft]
-    B --> D{Retry enabled and fewer than 3 candidates?}
-    C --> D
-    D -->|Yes| E[broad_search]
-    D -->|No| G[diagnose]
-    E --> G
-    G --> F
-    F --> H([End])
-```
+![LangGraph architecture](langgraph_structure.png)
 
 ### Graph nodes
 
