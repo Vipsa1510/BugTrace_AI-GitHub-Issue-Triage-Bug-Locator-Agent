@@ -1,0 +1,13 @@
+{
+  "issue_id": "click-2106",
+  "title": "open_file fails for Path(\"-\")",
+  "category": "crash",
+  "severity": "high",
+  "component": "streams-utils",
+  "target_file": "src/click/types.py",
+  "reason": "Highest search score (10).",
+  "confidence": "low",
+  "evidence": [
+    "src/click/types.py:746 class Path(ParamType):"
+  ]
+}

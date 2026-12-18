@@ -1,0 +1,14 @@
+{
+  "issue_id": "click-2168",
+  "title": "to_info_dict raises AttributeError for a custom parameter type",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "param-types",
+  "target_file": "src/click/core.py",
+  "reason": "The report indicates that `to_info_dict` raises an `AttributeError` when called on a custom `click.ParamType` subclass. The code snippet shows that `to_info_dict` is defined in `src/click/core.py`, making it the most likely place to investigate the issue.",
+  "confidence": "high",
+  "evidence": [
+    "src/click/core.py:2554 def to_info_dict(self) -> t.Dict[str, t.Any]:",
+    "commit 77961478 Merge pull request #2057 from mawassk/format-tests | tests/test_basic.py"
+  ]
+}

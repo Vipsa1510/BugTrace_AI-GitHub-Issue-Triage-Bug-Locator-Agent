@@ -1,0 +1,15 @@
+{
+  "issue_id": "click-2168",
+  "title": "to_info_dict raises AttributeError for a custom parameter type",
+  "category": "crash",
+  "severity": "high",
+  "component": "param-types",
+  "target_file": "src/click/types.py",
+  "reason": "Highest search score (12).",
+  "confidence": "low",
+  "evidence": [
+    "src/click/types.py:943 def to_info_dict(self) -> t.Dict[str, t.Any]:",
+    "src/click/types.py:22 class ParamType:",
+    "commit 77961478 Merge pull request #2057 from mawassk/format-tests | tests/test_basic.py"
+  ]
+}

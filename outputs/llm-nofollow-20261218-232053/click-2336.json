@@ -1,0 +1,18 @@
+{
+  "issue_id": "click-2336",
+  "title": "Tab completion crashes with KeyError for an argument that is not exposed",
+  "category": "crash",
+  "severity": "medium",
+  "component": "shell-completion",
+  "target_file": "src/click/shell_completion.py",
+  "reason": "The report indicates a `KeyError` occurs when pressing TAB completion with `@click.argument('name', expose_value=False)`. The code specifically related to shell completion is located in `src/click/shell_completion.py`, particularly the functions handling completion items and argument processing.",
+  "confidence": "high",
+  "evidence": [
+    "src/click/shell_completion.py:434 def _is_incomplete_argument(ctx: Context, param: Parameter) -> bool:",
+    "src/click/shell_completion.py:55 class CompletionItem:",
+    "src/click/shell_completion.py:404 def add_completion_class(",
+    "src/click/shell_completion.py:424 def get_completion_class(shell: str) -> t.Optional[t.Type[ShellComplete]]:",
+    "commit 43c2e7f3 format_filename replaces invalid bytes | src/click/_compat.py, src/click/exceptions.py, src/click/types.py, src/click/utils.py",
+    "commit d3530d7f Add `cls` to signature of `@argument` and `@option` (#2312) | src/click/decorators.py, tests/test_arguments.py"
+  ]
+}

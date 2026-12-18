@@ -1,0 +1,17 @@
+{
+  "issue_id": "click-2195",
+  "title": "Command line value with brackets crashes the program on Windows",
+  "category": "wrong_behavior",
+  "severity": "high",
+  "component": "parser",
+  "target_file": "src/click/parser.py",
+  "reason": "The report describes a crash related to wildcard patterns when passing arguments, and the `parser.py` file contains the `OptionParser` class and functions related to argument parsing, making it the most likely location of the issue.",
+  "confidence": "high",
+  "evidence": [
+    "src/click/parser.py:213 class Argument:",
+    "src/click/parser.py:316 def add_argument(",
+    "src/click/parser.py:253 class OptionParser:",
+    "commit c9c406be Merge pull request #1965 from janluke/fix/handle-none | src/click/core.py, src/click/decorators.py",
+    "commit 8640699a Merge pull request #2187 from Yourun-proger/fix_type | src/click/utils.py"
+  ]
+}

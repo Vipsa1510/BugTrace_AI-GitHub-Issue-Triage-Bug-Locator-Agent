@@ -1,0 +1,15 @@
+{
+  "issue_id": "click-2697",
+  "title": "Error for a directory path is spread over several lines",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "param-types",
+  "target_file": "src/click/types.py",
+  "reason": "The report describes an issue where `click.Path` with a directory name containing a newline character results in a multi-line error. The code for `Path` is defined in `src/click/types.py` (line 765), suggesting this file is where the problem originates.",
+  "confidence": "high",
+  "evidence": [
+    "src/click/types.py:765 class Path(ParamType):",
+    "commit a260ca6f Replace bash shell completion version error with warning (#2576) | src/click/shell_completion.py",
+    "commit d9db70ca bash version support shows warning instead of error | src/click/shell_completion.py"
+  ]
+}

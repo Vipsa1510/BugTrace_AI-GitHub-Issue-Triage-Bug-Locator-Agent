@@ -1,0 +1,14 @@
+{
+  "issue_id": "click-2674",
+  "title": "Terminal is left broken if my generator fails while paging",
+  "category": "crash",
+  "severity": "high",
+  "component": "terminal-ui",
+  "target_file": "src/click/termui.py",
+  "reason": "Highest search score (10).",
+  "confidence": "low",
+  "evidence": [
+    "src/click/termui.py:255 def echo_via_pager(",
+    "commit 27abb990 Fix broken documentation reference. | "
+  ]
+}

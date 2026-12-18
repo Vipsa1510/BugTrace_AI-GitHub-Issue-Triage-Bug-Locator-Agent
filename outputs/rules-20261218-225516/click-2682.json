@@ -1,0 +1,15 @@
+{
+  "issue_id": "click-2682",
+  "title": "Text printed to stderr is missing from the test result",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "testing",
+  "target_file": "src/click/testing.py",
+  "reason": "Highest search score (22).",
+  "confidence": "low",
+  "evidence": [
+    "src/click/testing.py:218 class CliRunner:",
+    "src/click/testing.py:416 def invoke(",
+    "src/click/testing.py:203 def stderr(self) -> str:"
+  ]
+}

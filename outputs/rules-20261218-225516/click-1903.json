@@ -1,0 +1,14 @@
+{
+  "issue_id": "click-1903",
+  "title": "Environment variable overrides values typed on the command line",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "parser",
+  "target_file": "src/click/decorators.py",
+  "reason": "Highest search score (10).",
+  "confidence": "low",
+  "evidence": [
+    "src/click/decorators.py:210 def argument(*param_decls: str, **attrs: t.Any) -> t.Callable[[FC], FC]:",
+    "commit d77dfb58 install importlib_metadata on Python < 3.8 | setup.py, src/click/decorators.py"
+  ]
+}

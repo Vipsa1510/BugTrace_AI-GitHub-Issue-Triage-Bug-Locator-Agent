@@ -1,0 +1,16 @@
+{
+  "issue_id": "click-3360",
+  "title": "write_usage prints only an empty line when there are no args",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "help-formatting",
+  "target_file": "src/click/formatting.py",
+  "reason": "Highest search score (30).",
+  "confidence": "low",
+  "evidence": [
+    "src/click/formatting.py:110 class HelpFormatter:",
+    "src/click/formatting.py:153 def write_usage(self, prog: str, args: str = \"\", prefix: str | None = None) -> None:",
+    "src/click/formatting.py:284 def getvalue(self) -> str:",
+    "commit d946074a Rewrite `_wrap_chunks` in `TextWrapper` to be ANSI-aware | src/click/_textwrap.py, src/click/formatting.py, tests/test_formatting.py"
+  ]
+}

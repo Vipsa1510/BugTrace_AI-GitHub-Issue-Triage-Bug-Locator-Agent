@@ -1,0 +1,18 @@
+{
+  "issue_id": "click-1903",
+  "title": "Environment variable overrides values typed on the command line",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "param-types",
+  "target_file": "src/click/core.py",
+  "reason": "The report describes an issue where environment variables override command-line arguments when using `@click.argument` with `envvar`. The `resolve_envvar_value` function (line 2318) is directly involved in resolving environment variable values for arguments, making it the most likely place to find the fix.",
+  "confidence": "high",
+  "evidence": [
+    "src/click/core.py:2859 class Argument(Parameter):",
+    "src/click/core.py:2318 def resolve_envvar_value(self, ctx: Context) -> t.Optional[str]:",
+    "src/click/core.py:2336 def value_from_envvar(self, ctx: Context) -> t.Optional[t.Any]:",
+    "src/click/core.py:2797 def resolve_envvar_value(self, ctx: Context) -> t.Optional[str]:",
+    "commit f918a71b Merge pull request #1881 from pallets/default-branch | ",
+    "commit 8ce81fab rename default branch in files | "
+  ]
+}

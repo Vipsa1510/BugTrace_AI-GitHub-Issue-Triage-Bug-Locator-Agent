@@ -1,0 +1,11 @@
+{
+  "issue_id": "click-1903",
+  "title": "Environment variable overrides values typed on the command line",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "param-types",
+  "target_file": null,
+  "reason": "No matching code was found.",
+  "confidence": "low",
+  "evidence": []
+}

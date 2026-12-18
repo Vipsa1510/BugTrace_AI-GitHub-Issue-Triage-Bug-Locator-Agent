@@ -1,0 +1,22 @@
+[
+  {
+    "title": "to_info_dict raises AttributeError for a custom parameter type",
+    "body": "I subclass `click.ParamType` and only implement `convert`. Calling `ctx.to_info_dict()` to generate docs fails with `AttributeError: object has no attribute 'name'`. The command itself runs fine without a name.",
+    "repo": "worktrees/click-2168"
+  },
+  {
+    "title": "Zsh completion breaks when a value contains a colon",
+    "body": "I return completion items such as `c:d` together with a help text. In Zsh the part after the first colon is treated as the description, so the wrong value is offered and inserted. Items without help text are fine. Bash is fine too.\n\nExpected: the complete value including the colon is offered.",
+    "repo": "worktrees/click-2703"
+  },
+  {
+    "title": "Terminal is left broken if my generator fails while paging",
+    "body": "I pass a generator to `click.echo_via_pager`. When the generator raises an exception half way, `less` keeps running in the background, the traceback is hidden and the shell is unusable until I reset it.\n\nExpected: the pager is stopped and the exception is shown.",
+    "repo": "worktrees/click-2674"
+  },
+  {
+    "title": "How do I add a second command to a group?",
+    "body": "I am new to this library. Can I put two commands in one group, and is there an example in the docs?",
+    "repo": ""
+  }
+]

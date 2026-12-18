@@ -1,0 +1,257 @@
+[
+  {
+    "id": "click-2703",
+    "title": "Zsh completion breaks when a value contains a colon",
+    "body": "I return completion items such as `c:d` together with a help text. In Zsh the part after the first colon is treated as the description, so the wrong value is offered and inserted. Items without help text are fine. Bash is fine too.\n\nExpected: the complete value including the colon is offered.",
+    "base_commit": "565f36d5bc4a15d304337b749e113fb4477b1843",
+    "expected": {
+      "category": "wrong_behavior",
+      "severity": "medium",
+      "component": "shell-completion",
+      "target_file": "src/click/shell_completion.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2703",
+      "fix_commit": "a1235aacb1be55dc66ddcfefbf64dec44b6ab54d",
+      "fix_commit_url": "https://github.com/pallets/click/commit/a1235aacb1be55dc66ddcfefbf64dec44b6ab54d"
+    }
+  },
+  {
+    "id": "click-2336",
+    "title": "Tab completion crashes with KeyError for an argument that is not exposed",
+    "body": "My command has `@click.argument(\"name\", expose_value=False)`. Running the command works, but pressing TAB in the shell ends with a `KeyError: 'name'` and no completions are shown.\n\nExpected: shell completion works whether or not the value is exposed.",
+    "base_commit": "549947111c4af2191dd4b245e1de2c25d20c36d6",
+    "expected": {
+      "category": "crash",
+      "severity": "high",
+      "component": "shell-completion",
+      "target_file": "src/click/shell_completion.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2336",
+      "fix_commit": "4cf7c6cdb10e441da775b4a3a7ee55caec83249e",
+      "fix_commit_url": "https://github.com/pallets/click/commit/4cf7c6cdb10e441da775b4a3a7ee55caec83249e"
+    }
+  },
+  {
+    "id": "click-3019",
+    "title": "Extra space is printed when prompt_suffix is empty",
+    "body": "Calling `click.prompt(\"Name\", prompt_suffix=\"\")` still prints a space after the text. The same thing happens with `click.confirm`. I want the cursor to sit directly after the last character.",
+    "base_commit": "a8b41c077b225c30921a78190507a463a20ebb1b",
+    "expected": {
+      "category": "wrong_behavior",
+      "severity": "low",
+      "component": "terminal-ui",
+      "target_file": "src/click/termui.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/3019",
+      "fix_commit": "812b8000f79c1fbb747a2de5114fc74515558857",
+      "fix_commit_url": "https://github.com/pallets/click/commit/812b8000f79c1fbb747a2de5114fc74515558857"
+    }
+  },
+  {
+    "id": "click-2092",
+    "title": "Pressing backspace in confirm() removes the question when readline is imported",
+    "body": "If my program imports `readline`, `click.confirm(\"Continue?\")` shows the question, but as soon as I press backspace the entire line disappears. The answer is still read correctly, it just looks broken.",
+    "base_commit": "3737511d399d3910ce65450358f3bde065acf8f1",
+    "expected": {
+      "category": "wrong_behavior",
+      "severity": "low",
+      "component": "terminal-ui",
+      "target_file": "src/click/termui.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2092",
+      "fix_commit": "f31d564ff26532151b6e45f2be163ceea247a440",
+      "fix_commit_url": "https://github.com/pallets/click/commit/f31d564ff26532151b6e45f2be163ceea247a440"
+    }
+  },
+  {
+    "id": "click-2606",
+    "title": "Forcing color has no effect on Windows",
+    "body": "`click.echo(styled, color=True)` should keep the ANSI codes even when the output is redirected to a file. This works on Linux. On Windows with colorama installed the codes are always stripped and the `color` value seems to be ignored.",
+    "base_commit": "53f14d3ac4791718f259531dec3433e04a6e45ce",
+    "expected": {
+      "category": "platform",
+      "severity": "medium",
+      "component": "streams-utils",
+      "target_file": "src/click/utils.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2606",
+      "fix_commit": "afc86c748c214939e2293ec00879d85293bcd9fa",
+      "fix_commit_url": "https://github.com/pallets/click/commit/afc86c748c214939e2293ec00879d85293bcd9fa"
+    }
+  },
+  {
+    "id": "click-2195",
+    "title": "Command line value with brackets crashes the program on Windows",
+    "body": "Passing an argument like `test.py::test_x[a-0]` on Windows makes the program die at startup with `re.error: bad character range`, before my command runs. It looks like arguments are treated as wildcard patterns there.\n\nExpected: an argument that is not a valid glob pattern is passed through unchanged.",
+    "base_commit": "deb1f0e1d736774ae17ce423ba452de937ffa402",
+    "expected": {
+      "category": "crash",
+      "severity": "high",
+      "component": "streams-utils",
+      "target_file": "src/click/utils.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2195",
+      "fix_commit": "3699bcccbad2073e307837a8f8d389bf2530f871",
+      "fix_commit_url": "https://github.com/pallets/click/commit/3699bcccbad2073e307837a8f8d389bf2530f871"
+    }
+  },
+  {
+    "id": "click-2682",
+    "title": "Text printed to stderr is missing from the test result",
+    "body": "Inside a command I call `print(\"msg\", file=sys.stderr, end=\"\")`. When I run it with `CliRunner().invoke(cli)` the `result.stderr` is empty. If I flush by hand at the end of the command the text is there.",
+    "base_commit": "b7cf06970e40a3144eb963ff34ed7c38934afb40",
+    "expected": {
+      "category": "wrong_behavior",
+      "severity": "medium",
+      "component": "testing",
+      "target_file": "src/click/testing.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2682",
+      "fix_commit": "f3a4363d1e8383df496adb31f2a6ed037f85380c",
+      "fix_commit_url": "https://github.com/pallets/click/commit/f3a4363d1e8383df496adb31f2a6ed037f85380c"
+    }
+  },
+  {
+    "id": "click-2168",
+    "title": "to_info_dict raises AttributeError for a custom parameter type",
+    "body": "I subclass `click.ParamType` and only implement `convert`. Calling `ctx.to_info_dict()` to generate docs fails with `AttributeError: object has no attribute 'name'`. The command itself runs fine without a name.",
+    "base_commit": "19be092b6db4e4300e31906498e354ec0adf870c",
+    "expected": {
+      "category": "crash",
+      "severity": "high",
+      "component": "param-types",
+      "target_file": "src/click/types.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2168",
+      "fix_commit": "e0033315510510acdba14e880a361ccca091fb4b",
+      "fix_commit_url": "https://github.com/pallets/click/commit/e0033315510510acdba14e880a361ccca091fb4b"
+    }
+  },
+  {
+    "id": "click-2697",
+    "title": "Error for a directory path is spread over several lines",
+    "body": "With `click.Path(dir_okay=False)`, if the directory name has a newline character in it, the \"is a directory\" error is shown on more than one line. Other path errors show the escaped name on one line.",
+    "base_commit": "e88c11239971d309744fd3f9139259f64787f45a",
+    "expected": {
+      "category": "wrong_behavior",
+      "severity": "low",
+      "component": "param-types",
+      "target_file": "src/click/types.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2697",
+      "fix_commit": "3f91d2154ebc47651f0cd9798250a03821473521",
+      "fix_commit_url": "https://github.com/pallets/click/commit/3f91d2154ebc47651f0cd9798250a03821473521"
+    }
+  },
+  {
+    "id": "click-2106",
+    "title": "open_file fails for Path(\"-\")",
+    "body": "`click.open_file(\"-\")` reads stdin as documented. With `path_type=pathlib.Path` I get `Path(\"-\")` and `click.open_file` then raises `FileNotFoundError: No such file or directory: '-'`.\n\nExpected: the same standard stream handling as for the string.",
+    "base_commit": "41f5b7a7967bb65910e8837bd4e8542a18feec6c",
+    "expected": {
+      "category": "crash",
+      "severity": "high",
+      "component": "streams-utils",
+      "target_file": "src/click/_compat.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2106",
+      "fix_commit": "df114b1eb791dfa1175d138f3a2108bba9bca080",
+      "fix_commit_url": "https://github.com/pallets/click/commit/df114b1eb791dfa1175d138f3a2108bba9bca080"
+    }
+  },
+  {
+    "id": "click-2674",
+    "title": "Terminal is left broken if my generator fails while paging",
+    "body": "I pass a generator to `click.echo_via_pager`. When the generator raises an exception half way, `less` keeps running in the background, the traceback is hidden and the shell is unusable until I reset it.\n\nExpected: the pager is stopped and the exception is shown.",
+    "base_commit": "2cabbe3175026695210fe0bf9b179fd62d52634f",
+    "expected": {
+      "category": "crash",
+      "severity": "high",
+      "component": "terminal-ui",
+      "target_file": "src/click/_termui_impl.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2674",
+      "fix_commit": "3b06e0b75aaa68533c7fbd4f89053309f2e4ed8a",
+      "fix_commit_url": "https://github.com/pallets/click/commit/3b06e0b75aaa68533c7fbd4f89053309f2e4ed8a"
+    }
+  },
+  {
+    "id": "click-3360",
+    "title": "write_usage prints only an empty line when there are no args",
+    "body": "```python\nf = click.HelpFormatter()\nf.write_usage(\"Program\")\nprint(repr(f.getvalue()))\n```\nThis gives a blank line. I expected `Usage: Program`.",
+    "base_commit": "7c99ebe23b931f27562d926814423cce85fd9766",
+    "expected": {
+      "category": "wrong_behavior",
+      "severity": "medium",
+      "component": "help-formatting",
+      "target_file": "src/click/formatting.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/3360",
+      "fix_commit": "0551bf53588ae87f462d336f24f853a156fefe3a",
+      "fix_commit_url": "https://github.com/pallets/click/commit/0551bf53588ae87f462d336f24f853a156fefe3a"
+    }
+  },
+  {
+    "id": "click-1903",
+    "title": "Environment variable overrides values typed on the command line",
+    "body": "For `@click.argument(\"files\", nargs=-1, envvar=\"FILES\")` the environment variable always wins. Running `FILES=x cli a b` gives `(\"x\",)` instead of `(\"a\", \"b\")`. With `nargs=1` the typed value is used as expected.",
+    "base_commit": "6c9179c93435853bd7bd6fde2b0609641fb2df5c",
+    "expected": {
+      "category": "wrong_behavior",
+      "severity": "medium",
+      "component": "parser",
+      "target_file": "src/click/parser.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/1903",
+      "fix_commit": "83af9bb52ef2d6865fb2d4543e45b59fd7108f0a",
+      "fix_commit_url": "https://github.com/pallets/click/commit/83af9bb52ef2d6865fb2d4543e45b59fd7108f0a"
+    }
+  },
+  {
+    "id": "click-2500",
+    "title": "Empty string default is not visible in help",
+    "body": "`@click.option(\"--limit\", default=\"\", show_default=True)` prints nothing useful about the default on the `--help` page. I would like to see `[default: \"\"]`, so users know that it is an empty string.",
+    "base_commit": "c021f05c838c1d0401ebc340d1de9b663c7fb578",
+    "expected": {
+      "category": "wrong_behavior",
+      "severity": "low",
+      "component": "command-core",
+      "target_file": "src/click/core.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2500",
+      "fix_commit": "61f8101f4e0d02cb902ef17853fa35ad88185265",
+      "fix_commit_url": "https://github.com/pallets/click/commit/61f8101f4e0d02cb902ef17853fa35ad88185265"
+    }
+  },
+  {
+    "id": "click-2331",
+    "title": "version_option fails if the import name differs from the distribution name",
+    "body": "Using `@click.version_option()` in a package whose import name is not the same as its name on PyPI (like `PIL` and `Pillow`) raises `RuntimeError: 'PIL' is not installed. Try passing 'package_name' instead.` when I run `--version`.",
+    "base_commit": "916883afad450c0c9bbc4212817900949131adbd",
+    "expected": {
+      "category": "crash",
+      "severity": "high",
+      "component": "decorators",
+      "target_file": "src/click/decorators.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2331",
+      "fix_commit": "bec59289d8cf9b9b4010642b2fee483e5f8eeefc",
+      "fix_commit_url": "https://github.com/pallets/click/commit/bec59289d8cf9b9b4010642b2fee483e5f8eeefc"
+    }
+  }
+]

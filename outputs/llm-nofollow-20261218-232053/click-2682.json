@@ -1,0 +1,14 @@
+{
+  "issue_id": "click-2682",
+  "title": "Text printed to stderr is missing from the test result",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "terminal-ui",
+  "target_file": "src/click/_termui_impl.py",
+  "reason": "The report indicates that `print` statements to `sys.stderr` are not captured by `CliRunner`. The code in `_termui_impl.py` handles the raw terminal output, which is where the `print` statement likely originates and where the issue lies.",
+  "confidence": "high",
+  "evidence": [
+    "src/click/_termui_impl.py:751 def raw_terminal() -> cabc.Iterator[int]:",
+    "src/click/_termui_impl.py:805 def raw_terminal() -> cabc.Iterator[int]:"
+  ]
+}

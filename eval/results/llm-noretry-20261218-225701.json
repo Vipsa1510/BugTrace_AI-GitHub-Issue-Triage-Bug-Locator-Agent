@@ -1,0 +1,657 @@
+{
+  "run": "llm-noretry-20261218-225701",
+  "model": "gemma3:4b",
+  "dataset": "dataset.json",
+  "cases": 15,
+  "errors": 0,
+  "retries": 0,
+  "summary": {
+    "valid_json": 1.0,
+    "target_file": 0.4,
+    "candidate_recall": 0.6,
+    "severity": 0.5333333333333333,
+    "component": 0.6666666666666666
+  },
+  "rows": [
+    {
+      "id": "click-2703",
+      "expected": {
+        "category": "wrong_behavior",
+        "severity": "medium",
+        "component": "shell-completion",
+        "target_file": "src/click/shell_completion.py"
+      },
+      "output": {
+        "report": {
+          "issue_id": "click-2703",
+          "title": "Zsh completion breaks when a value contains a colon",
+          "category": "wrong_behavior",
+          "severity": "medium",
+          "component": "shell-completion",
+          "target_file": "src/click/testing.py",
+          "reason": "The report describes an issue with Zsh completion where values containing colons are incorrectly parsed. The related commits also point to fixes within `src/click/core.py` and `src/click/types.py` related to handling environment variables and flag options, suggesting this is where the problem lies.",
+          "confidence": "low",
+          "evidence": [
+            "src/click/testing.py:225 class CliRunner:",
+            "commit 565f36d5 Fix reconciliation of envvar with `default`, `flag_value` and `type` parameters for flag options (#2956) | src/click/core.py, src/click/types.py, tests/test_arguments.py, tests/test_basic.py",
+            "commit 9caedb92 Fix reconciliation of envvar with default, flag_value and type parameters for flag options | src/click/core.py, src/click/types.py, tests/test_arguments.py, tests/test_basic.py"
+          ]
+        },
+        "candidates": [
+          "src/click/testing.py"
+        ],
+        "path": [
+          "classify",
+          "symbol_search",
+          "diagnose",
+          "draft"
+        ],
+        "warnings": [
+          "model named an unknown file: src/click/core.py"
+        ],
+        "seconds": 11.0
+      },
+      "scores": {
+        "valid_json": 1,
+        "target_file": 0,
+        "candidate_recall": 0,
+        "severity": 1,
+        "component": 1
+      }
+    },
+    {
+      "id": "click-2336",
+      "expected": {
+        "category": "crash",
+        "severity": "high",
+        "component": "shell-completion",
+        "target_file": "src/click/shell_completion.py"
+      },
+      "output": {
+        "report": {
+          "issue_id": "click-2336",
+          "title": "Tab completion crashes with KeyError for an argument that is not exposed",
+          "category": "crash",
+          "severity": "medium",
+          "component": "shell-completion",
+          "target_file": null,
+          "reason": "No matching code was found.",
+          "confidence": "low",
+          "evidence": []
+        },
+        "candidates": [],
+        "path": [
+          "classify",
+          "crash_search",
+          "diagnose",
+          "draft"
+        ],
+        "warnings": [
+          "model said not_a_bug, but the report names an exception"
+        ],
+        "seconds": 6.2
+      },
+      "scores": {
+        "valid_json": 1,
+        "target_file": 0,
+        "candidate_recall": 0,
+        "severity": 0,
+        "component": 1
+      }
+    },
+    {
+      "id": "click-3019",
+      "expected": {
+        "category": "wrong_behavior",
+        "severity": "low",
+        "component": "terminal-ui",
+        "target_file": "src/click/termui.py"
+      },
+      "output": {
+        "report": {
+          "issue_id": "click-3019",
+          "title": "Extra space is printed when prompt_suffix is empty",
+          "category": "wrong_behavior",
+          "severity": "medium",
+          "component": "terminal-ui",
+          "target_file": null,
+          "reason": "No matching code was found.",
+          "confidence": "low",
+          "evidence": []
+        },
+        "candidates": [],
+        "path": [
+          "classify",
+          "symbol_search",
+          "diagnose",
+          "draft"
+        ],
+        "warnings": [],
+        "seconds": 6.0
+      },
+      "scores": {
+        "valid_json": 1,
+        "target_file": 0,
+        "candidate_recall": 0,
+        "severity": 0,
+        "component": 1
+      }
+    },
+    {
+      "id": "click-2092",
+      "expected": {
+        "category": "wrong_behavior",
+        "severity": "low",
+        "component": "terminal-ui",
+        "target_file": "src/click/termui.py"
+      },
+      "output": {
+        "report": {
+          "issue_id": "click-2092",
+          "title": "Pressing backspace in confirm() removes the question when readline is imported",
+          "category": "wrong_behavior",
+          "severity": "medium",
+          "component": "terminal-ui",
+          "target_file": "src/click/termui.py",
+          "reason": "The report describes a problem with `click.confirm()` when `readline` is imported, specifically that pressing backspace removes the question. The `confirm` function is defined in `termui.py`, so this is the most likely file to contain the code responsible for handling the user interaction and display of the confirmation prompt.",
+          "confidence": "high",
+          "evidence": [
+            "src/click/termui.py:194 def confirm("
+          ]
+        },
+        "candidates": [
+          "src/click/termui.py",
+          "src/click/exceptions.py",
+          "src/click/utils.py"
+        ],
+        "path": [
+          "classify",
+          "symbol_search",
+          "diagnose",
+          "draft"
+        ],
+        "warnings": [],
+        "seconds": 11.2
+      },
+      "scores": {
+        "valid_json": 1,
+        "target_file": 1,
+        "candidate_recall": 1,
+        "severity": 0,
+        "component": 1
+      }
+    },
+    {
+      "id": "click-2606",
+      "expected": {
+        "category": "platform",
+        "severity": "medium",
+        "component": "streams-utils",
+        "target_file": "src/click/utils.py"
+      },
+      "output": {
+        "report": {
+          "issue_id": "click-2606",
+          "title": "Forcing color has no effect on Windows",
+          "category": "wrong_behavior",
+          "severity": "medium",
+          "component": "terminal-ui",
+          "target_file": "src/click/utils.py",
+          "reason": "The report indicates that the `click.echo` function, specifically the `color=True` argument, is not being handled correctly on Windows. The `echo` function is defined in this file, and the report suggests that it's where the issue lies.",
+          "confidence": "high",
+          "evidence": [
+            "src/click/utils.py:219 def echo(",
+            "commit 5b1624bf fix color handling in test runner (#2729) | src/click/testing.py, tests/test_testing.py",
+            "commit d83868ae test runner handles color on windows | src/click/testing.py, tests/test_testing.py"
+          ]
+        },
+        "candidates": [
+          "src/click/utils.py",
+          "src/click/_compat.py",
+          "src/click/globals.py"
+        ],
+        "path": [
+          "classify",
+          "symbol_search",
+          "diagnose",
+          "draft"
+        ],
+        "warnings": [],
+        "seconds": 11.6
+      },
+      "scores": {
+        "valid_json": 1,
+        "target_file": 1,
+        "candidate_recall": 1,
+        "severity": 1,
+        "component": 0
+      }
+    },
+    {
+      "id": "click-2195",
+      "expected": {
+        "category": "crash",
+        "severity": "high",
+        "component": "streams-utils",
+        "target_file": "src/click/utils.py"
+      },
+      "output": {
+        "report": {
+          "issue_id": "click-2195",
+          "title": "Command line value with brackets crashes the program on Windows",
+          "category": "wrong_behavior",
+          "severity": "high",
+          "component": "parser",
+          "target_file": "src/click/testing.py",
+          "reason": "The report indicates that the issue arises when passing arguments like `test.py::test_x[a-0]` on Windows, suggesting a problem within the argument parsing or testing logic. The `CliRunner` class in `src/click/testing.py` is likely involved in handling command-line arguments and testing, making it the most probable location for the bug.",
+          "confidence": "high",
+          "evidence": [
+            "src/click/testing.py:159 class CliRunner:",
+            "commit c9c406be Merge pull request #1965 from janluke/fix/handle-none | src/click/core.py, src/click/decorators.py",
+            "commit 8640699a Merge pull request #2187 from Yourun-proger/fix_type | src/click/utils.py"
+          ]
+        },
+        "candidates": [
+          "src/click/testing.py"
+        ],
+        "path": [
+          "classify",
+          "symbol_search",
+          "diagnose",
+          "draft"
+        ],
+        "warnings": [],
+        "seconds": 11.0
+      },
+      "scores": {
+        "valid_json": 1,
+        "target_file": 0,
+        "candidate_recall": 0,
+        "severity": 1,
+        "component": 0
+      }
+    },
+    {
+      "id": "click-2682",
+      "expected": {
+        "category": "wrong_behavior",
+        "severity": "medium",
+        "component": "testing",
+        "target_file": "src/click/testing.py"
+      },
+      "output": {
+        "report": {
+          "issue_id": "click-2682",
+          "title": "Text printed to stderr is missing from the test result",
+          "category": "wrong_behavior",
+          "severity": "medium",
+          "component": "terminal-ui",
+          "target_file": "src/click/testing.py",
+          "reason": "The report indicates that `print(",
+          "confidence": "high",
+          "evidence": [
+            "src/click/testing.py:203 def stderr(self) -> str:"
+          ]
+        },
+        "candidates": [
+          "src/click/testing.py"
+        ],
+        "path": [
+          "classify",
+          "symbol_search",
+          "diagnose",
+          "draft"
+        ],
+        "warnings": [],
+        "seconds": 9.8
+      },
+      "scores": {
+        "valid_json": 1,
+        "target_file": 1,
+        "candidate_recall": 1,
+        "severity": 1,
+        "component": 0
+      }
+    },
+    {
+      "id": "click-2168",
+      "expected": {
+        "category": "crash",
+        "severity": "high",
+        "component": "param-types",
+        "target_file": "src/click/types.py"
+      },
+      "output": {
+        "report": {
+          "issue_id": "click-2168",
+          "title": "to_info_dict raises AttributeError for a custom parameter type",
+          "category": "wrong_behavior",
+          "severity": "medium",
+          "component": "param-types",
+          "target_file": "src/click/core.py",
+          "reason": "The report indicates that `to_info_dict` raises an `AttributeError` when called on a custom `click.ParamType` subclass. The code snippet shows that `to_info_dict` is defined in `src/click/core.py`, making it the most likely place to find the root cause of the error.",
+          "confidence": "high",
+          "evidence": [
+            "src/click/core.py:2554 def to_info_dict(self) -> t.Dict[str, t.Any]:",
+            "commit 77961478 Merge pull request #2057 from mawassk/format-tests | tests/test_basic.py"
+          ]
+        },
+        "candidates": [
+          "src/click/core.py",
+          "src/click/_termui_impl.py",
+          "src/click/types.py"
+        ],
+        "path": [
+          "classify",
+          "symbol_search",
+          "diagnose",
+          "draft"
+        ],
+        "warnings": [],
+        "seconds": 11.5
+      },
+      "scores": {
+        "valid_json": 1,
+        "target_file": 0,
+        "candidate_recall": 1,
+        "severity": 0,
+        "component": 1
+      }
+    },
+    {
+      "id": "click-2697",
+      "expected": {
+        "category": "wrong_behavior",
+        "severity": "low",
+        "component": "param-types",
+        "target_file": "src/click/types.py"
+      },
+      "output": {
+        "report": {
+          "issue_id": "click-2697",
+          "title": "Error for a directory path is spread over several lines",
+          "category": "wrong_behavior",
+          "severity": "medium",
+          "component": "param-types",
+          "target_file": "src/click/types.py",
+          "reason": "The report describes an issue where `click.Path` incorrectly displays errors related to directory names containing newline characters, spreading the error message across multiple lines. This behavior is directly related to the `Path` class definition, as indicated by the line 765 in `src/click/types.py`.",
+          "confidence": "high",
+          "evidence": [
+            "src/click/types.py:765 class Path(ParamType):",
+            "commit a260ca6f Replace bash shell completion version error with warning (#2576) | src/click/shell_completion.py",
+            "commit d9db70ca bash version support shows warning instead of error | src/click/shell_completion.py"
+          ]
+        },
+        "candidates": [
+          "src/click/types.py"
+        ],
+        "path": [
+          "classify",
+          "symbol_search",
+          "diagnose",
+          "draft"
+        ],
+        "warnings": [],
+        "seconds": 10.6
+      },
+      "scores": {
+        "valid_json": 1,
+        "target_file": 1,
+        "candidate_recall": 1,
+        "severity": 0,
+        "component": 1
+      }
+    },
+    {
+      "id": "click-2106",
+      "expected": {
+        "category": "crash",
+        "severity": "high",
+        "component": "streams-utils",
+        "target_file": "src/click/_compat.py"
+      },
+      "output": {
+        "report": {
+          "issue_id": "click-2106",
+          "title": "open_file fails for Path(\"-\")",
+          "category": "wrong_behavior",
+          "severity": "medium",
+          "component": "streams-utils",
+          "target_file": "src/click/utils.py",
+          "reason": "The report indicates that `click.open_file` raises a `FileNotFoundError` when given the path \"-\". This function is defined in `src/click/utils.py` (line 335), and the report suggests that this file is where the issue lies.",
+          "confidence": "high",
+          "evidence": [
+            "src/click/utils.py:335 def open_file(",
+            "commit 05b795c9 Fix copy-paste errors in `click.style()` | src/click/termui.py, tests/test_utils.py",
+            "commit 9f620f72 Add check for WIN in _tempfilepager finally block to prevent file in use error on windows | src/click/_termui_impl.py"
+          ]
+        },
+        "candidates": [
+          "src/click/utils.py",
+          "src/click/_compat.py"
+        ],
+        "path": [
+          "classify",
+          "symbol_search",
+          "diagnose",
+          "draft"
+        ],
+        "warnings": [],
+        "seconds": 10.8
+      },
+      "scores": {
+        "valid_json": 1,
+        "target_file": 0,
+        "candidate_recall": 1,
+        "severity": 0,
+        "component": 1
+      }
+    },
+    {
+      "id": "click-2674",
+      "expected": {
+        "category": "crash",
+        "severity": "high",
+        "component": "terminal-ui",
+        "target_file": "src/click/_termui_impl.py"
+      },
+      "output": {
+        "report": {
+          "issue_id": "click-2674",
+          "title": "Terminal is left broken if my generator fails while paging",
+          "category": "crash",
+          "severity": "high",
+          "component": "terminal-ui",
+          "target_file": "src/click/termui.py",
+          "reason": "The report describes an issue with `click.echo_via_pager` and `less` continuing to run after a generator raises an exception. `echo_via_pager` is defined in `termui.py`, making it the most likely file to contain the logic responsible for this interaction.",
+          "confidence": "high",
+          "evidence": [
+            "src/click/termui.py:255 def echo_via_pager(",
+            "commit 27abb990 Fix broken documentation reference. | "
+          ]
+        },
+        "candidates": [
+          "src/click/termui.py",
+          "src/click/_termui_impl.py",
+          "src/click/globals.py"
+        ],
+        "path": [
+          "classify",
+          "crash_search",
+          "diagnose",
+          "draft"
+        ],
+        "warnings": [],
+        "seconds": 10.5
+      },
+      "scores": {
+        "valid_json": 1,
+        "target_file": 0,
+        "candidate_recall": 1,
+        "severity": 1,
+        "component": 1
+      }
+    },
+    {
+      "id": "click-3360",
+      "expected": {
+        "category": "wrong_behavior",
+        "severity": "medium",
+        "component": "help-formatting",
+        "target_file": "src/click/formatting.py"
+      },
+      "output": {
+        "report": {
+          "issue_id": "click-3360",
+          "title": "write_usage prints only an empty line when there are no args",
+          "category": "wrong_behavior",
+          "severity": "medium",
+          "component": "help-formatting",
+          "target_file": "src/click/formatting.py",
+          "reason": "The report indicates an issue with `write_usage` not printing the expected usage string. The code snippet shows the `HelpFormatter` class is defined, suggesting the problem lies within its implementation, specifically the `write_usage` method.",
+          "confidence": "high",
+          "evidence": [
+            "src/click/formatting.py:110 class HelpFormatter:"
+          ]
+        },
+        "candidates": [
+          "src/click/formatting.py"
+        ],
+        "path": [
+          "classify",
+          "symbol_search",
+          "diagnose",
+          "draft"
+        ],
+        "warnings": [],
+        "seconds": 9.2
+      },
+      "scores": {
+        "valid_json": 1,
+        "target_file": 1,
+        "candidate_recall": 1,
+        "severity": 1,
+        "component": 1
+      }
+    },
+    {
+      "id": "click-1903",
+      "expected": {
+        "category": "wrong_behavior",
+        "severity": "medium",
+        "component": "parser",
+        "target_file": "src/click/parser.py"
+      },
+      "output": {
+        "report": {
+          "issue_id": "click-1903",
+          "title": "Environment variable overrides values typed on the command line",
+          "category": "wrong_behavior",
+          "severity": "medium",
+          "component": "param-types",
+          "target_file": null,
+          "reason": "No matching code was found.",
+          "confidence": "low",
+          "evidence": []
+        },
+        "candidates": [],
+        "path": [
+          "classify",
+          "symbol_search",
+          "diagnose",
+          "draft"
+        ],
+        "warnings": [],
+        "seconds": 5.7
+      },
+      "scores": {
+        "valid_json": 1,
+        "target_file": 0,
+        "candidate_recall": 0,
+        "severity": 1,
+        "component": 0
+      }
+    },
+    {
+      "id": "click-2500",
+      "expected": {
+        "category": "wrong_behavior",
+        "severity": "low",
+        "component": "command-core",
+        "target_file": "src/click/core.py"
+      },
+      "output": {
+        "report": {
+          "issue_id": "click-2500",
+          "title": "Empty string default is not visible in help",
+          "category": "not_a_bug",
+          "severity": "low",
+          "component": "help-formatting",
+          "target_file": null,
+          "reason": "Not a bug report.",
+          "confidence": "low",
+          "evidence": []
+        },
+        "candidates": [],
+        "path": [
+          "classify",
+          "draft"
+        ],
+        "warnings": [],
+        "seconds": 6.6
+      },
+      "scores": {
+        "valid_json": 1,
+        "target_file": 0,
+        "candidate_recall": 0,
+        "severity": 1,
+        "component": 0
+      }
+    },
+    {
+      "id": "click-2331",
+      "expected": {
+        "category": "crash",
+        "severity": "high",
+        "component": "decorators",
+        "target_file": "src/click/decorators.py"
+      },
+      "output": {
+        "report": {
+          "issue_id": "click-2331",
+          "title": "version_option fails if the import name differs from the distribution name",
+          "category": "wrong_behavior",
+          "severity": "medium",
+          "component": "decorators",
+          "target_file": "src/click/decorators.py",
+          "reason": "The report describes an issue with the `version_option` decorator, and this file is where the `version_option` function is defined. This suggests the problem lies within the decorator's implementation.",
+          "confidence": "high",
+          "evidence": [
+            "src/click/decorators.py:421 def version_option(",
+            "commit bff780ff Fix layout, align full version | src/click/_termui_impl.py"
+          ]
+        },
+        "candidates": [
+          "src/click/decorators.py",
+          "src/click/core.py",
+          "src/click/utils.py"
+        ],
+        "path": [
+          "classify",
+          "symbol_search",
+          "diagnose",
+          "draft"
+        ],
+        "warnings": [],
+        "seconds": 22.7
+      },
+      "scores": {
+        "valid_json": 1,
+        "target_file": 1,
+        "candidate_recall": 1,
+        "severity": 0,
+        "component": 1
+      }
+    }
+  ]
+}

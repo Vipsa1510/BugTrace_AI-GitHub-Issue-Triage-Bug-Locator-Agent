@@ -1,0 +1,14 @@
+{
+  "issue_id": "click-2500",
+  "title": "Empty string default is not visible in help",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "command-core",
+  "target_file": "src/click/decorators.py",
+  "reason": "Highest search score (10).",
+  "confidence": "low",
+  "evidence": [
+    "src/click/decorators.py:343 def option(",
+    "commit 1991d4cc Don't use raw string when creating file | tests/test_types.py"
+  ]
+}

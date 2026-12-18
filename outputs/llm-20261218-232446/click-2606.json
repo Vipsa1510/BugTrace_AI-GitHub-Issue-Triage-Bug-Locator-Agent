@@ -1,0 +1,15 @@
+{
+  "issue_id": "click-2606",
+  "title": "Forcing color has no effect on Windows",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "terminal-ui",
+  "target_file": "src/click/utils.py",
+  "reason": "The report indicates that the `click.echo` function, specifically the `color=True` argument, is not being handled correctly on Windows. The `echo` function is defined in this file, and the report suggests that it's where the issue lies.",
+  "confidence": "high",
+  "evidence": [
+    "src/click/utils.py:219 def echo(",
+    "commit 5b1624bf fix color handling in test runner (#2729) | src/click/testing.py, tests/test_testing.py",
+    "commit d83868ae test runner handles color on windows | src/click/testing.py, tests/test_testing.py"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "issue_id": "click-3360",
+  "title": "write_usage prints only an empty line when there are no args",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "help-formatting",
+  "target_file": "src/click/formatting.py",
+  "reason": "The report indicates an issue with `write_usage` not printing the expected usage string. The code snippet shows the `HelpFormatter` class is defined, suggesting the problem lies within its implementation, specifically the `write_usage` method.",
+  "confidence": "high",
+  "evidence": [
+    "src/click/formatting.py:110 class HelpFormatter:"
+  ]
+}

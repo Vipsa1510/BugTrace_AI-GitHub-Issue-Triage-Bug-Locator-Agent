@@ -1,0 +1,14 @@
+{
+  "issue_id": "click-2674",
+  "title": "Terminal is left broken if my generator fails while paging",
+  "category": "crash",
+  "severity": "high",
+  "component": "terminal-ui",
+  "target_file": "src/click/termui.py",
+  "reason": "The report describes an issue with `click.echo_via_pager` and `less` continuing to run after a generator raises an exception. `echo_via_pager` is defined in `termui.py`, making it the most likely file to contain the logic responsible for this interaction.",
+  "confidence": "high",
+  "evidence": [
+    "src/click/termui.py:255 def echo_via_pager(",
+    "commit 27abb990 Fix broken documentation reference. | "
+  ]
+}

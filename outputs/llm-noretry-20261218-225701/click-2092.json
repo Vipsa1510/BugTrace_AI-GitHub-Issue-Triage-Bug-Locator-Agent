@@ -1,0 +1,13 @@
+{
+  "issue_id": "click-2092",
+  "title": "Pressing backspace in confirm() removes the question when readline is imported",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "terminal-ui",
+  "target_file": "src/click/termui.py",
+  "reason": "The report describes a problem with `click.confirm()` when `readline` is imported, specifically that pressing backspace removes the question. The `confirm` function is defined in `termui.py`, so this is the most likely file to contain the code responsible for handling the user interaction and display of the confirmation prompt.",
+  "confidence": "high",
+  "evidence": [
+    "src/click/termui.py:194 def confirm("
+  ]
+}

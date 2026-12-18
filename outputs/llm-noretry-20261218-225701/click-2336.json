@@ -1,0 +1,11 @@
+{
+  "issue_id": "click-2336",
+  "title": "Tab completion crashes with KeyError for an argument that is not exposed",
+  "category": "crash",
+  "severity": "medium",
+  "component": "shell-completion",
+  "target_file": null,
+  "reason": "No matching code was found.",
+  "confidence": "low",
+  "evidence": []
+}

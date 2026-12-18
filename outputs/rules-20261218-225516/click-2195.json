@@ -1,0 +1,18 @@
+{
+  "issue_id": "click-2195",
+  "title": "Command line value with brackets crashes the program on Windows",
+  "category": "crash",
+  "severity": "high",
+  "component": "streams-utils",
+  "target_file": "src/click/core.py",
+  "reason": "Highest search score (41.6).",
+  "confidence": "low",
+  "evidence": [
+    "src/click/core.py:48 def _complete_visible_commands(",
+    "src/click/core.py:67 def _check_multicommand(",
+    "src/click/core.py:809 class BaseCommand:",
+    "src/click/core.py:1131 class Command(BaseCommand):",
+    "commit c01e2b8e Merge pull request #2151 from stephenfin/store-untruncated-help | src/click/core.py, tests/test_commands.py",
+    "commit 92b30e47 defer processing Command.help, epilog, and short_help | src/click/core.py"
+  ]
+}

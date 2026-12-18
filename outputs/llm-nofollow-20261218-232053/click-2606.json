@@ -1,0 +1,18 @@
+{
+  "issue_id": "click-2606",
+  "title": "Forcing color has no effect on Windows",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "terminal-ui",
+  "target_file": "src/click/termui.py",
+  "reason": "The report indicates that the `click.echo(styled, color=True)` function doesn't keep ANSI codes on Windows, and the `_interpret_color` function within `termui.py` is responsible for handling color interpretation. This suggests that the issue lies in how color is processed within the terminal UI implementation.",
+  "confidence": "high",
+  "evidence": [
+    "src/click/termui.py:449 def _interpret_color(",
+    "src/click/termui.py:251 def echo_via_pager(",
+    "src/click/termui.py:603 def secho(",
+    "src/click/termui.py:747 def raw_terminal() -> t.ContextManager[int]:",
+    "commit 5b1624bf fix color handling in test runner (#2729) | src/click/testing.py, tests/test_testing.py",
+    "commit d83868ae test runner handles color on windows | src/click/testing.py, tests/test_testing.py"
+  ]
+}

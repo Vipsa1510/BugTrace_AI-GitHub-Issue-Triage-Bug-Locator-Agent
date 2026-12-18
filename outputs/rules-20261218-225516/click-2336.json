@@ -1,0 +1,15 @@
+{
+  "issue_id": "click-2336",
+  "title": "Tab completion crashes with KeyError for an argument that is not exposed",
+  "category": "crash",
+  "severity": "high",
+  "component": "shell-completion",
+  "target_file": "src/click/decorators.py",
+  "reason": "Highest search score (10).",
+  "confidence": "low",
+  "evidence": [
+    "src/click/decorators.py:332 def argument(",
+    "commit d3530d7f Add `cls` to signature of `@argument` and `@option` (#2312) | src/click/decorators.py, tests/test_arguments.py",
+    "commit b4df3b9c Add `cls` to signature of `argument` and `option` | src/click/decorators.py"
+  ]
+}

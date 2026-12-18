@@ -1,0 +1,11 @@
+{
+  "issue_id": "click-2500",
+  "title": "Empty string default is not visible in help",
+  "category": "not_a_bug",
+  "severity": "low",
+  "component": "help-formatting",
+  "target_file": null,
+  "reason": "Not a bug report.",
+  "confidence": "low",
+  "evidence": []
+}

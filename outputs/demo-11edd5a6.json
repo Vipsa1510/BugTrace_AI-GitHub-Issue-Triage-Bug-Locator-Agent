@@ -1,0 +1,16 @@
+{
+  "issue_id": "demo-11edd5a6",
+  "title": "Unexpected crash during command execution",
+  "category": "crash",
+  "severity": "high",
+  "component": "command-core",
+  "target_file": "src/click/core.py",
+  "reason": "The report indicates a RuntimeError during command execution, and the code suggests the issue lies within the core command handling logic. Specifically, the `Command` class and related functions (like `command_path`) are central to command processing, making `src/click/core.py` the most likely place to find the root cause.",
+  "confidence": "high",
+  "evidence": [
+    "src/click/core.py:65 def _complete_visible_commands(",
+    "src/click/core.py:995 class Command:",
+    "src/click/core.py:2544 class CommandCollection(Group):",
+    "src/click/core.py:730 def command_path(self) -> str:"
+  ]
+}

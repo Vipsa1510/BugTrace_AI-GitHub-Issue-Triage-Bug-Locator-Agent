@@ -1,0 +1,18 @@
+{
+  "issue_id": "click-2703",
+  "title": "Zsh completion breaks when a value contains a colon",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "shell-completion",
+  "target_file": "src/click/shell_completion.py",
+  "reason": "The report describes a problem with Zsh completion where values containing colons are incorrectly handled. The code in `shell_completion.py` directly deals with the logic of generating completion items, particularly the `get_completion_class` and `get_completion_args` functions, which are likely responsible for parsing and formatting the completion strings that are then passed to Zsh.",
+  "confidence": "high",
+  "evidence": [
+    "src/click/shell_completion.py:57 class CompletionItem:",
+    "src/click/shell_completion.py:414 def add_completion_class(",
+    "src/click/shell_completion.py:434 def get_completion_class(shell: str) -> type[ShellComplete] | None:",
+    "src/click/shell_completion.py:258 def get_completion_args(self) -> tuple[list[str], str]:",
+    "commit 565f36d5 Fix reconciliation of envvar with `default`, `flag_value` and `type` parameters for flag options (#2956) | src/click/core.py, src/click/types.py, tests/test_arguments.py, tests/test_basic.py",
+    "commit 9caedb92 Fix reconciliation of envvar with default, flag_value and type parameters for flag options | src/click/core.py, src/click/types.py, tests/test_arguments.py, tests/test_basic.py"
+  ]
+}

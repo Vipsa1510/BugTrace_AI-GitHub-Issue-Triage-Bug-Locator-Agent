@@ -1,0 +1,11 @@
+{
+  "command-core": "commands, groups, context, options, arguments, defaults, help records",
+  "decorators": "@command, @option, @argument, version and help options",
+  "param-types": "parameter types such as Choice, Path, File, IntRange",
+  "parser": "splitting the command line into options and arguments",
+  "terminal-ui": "prompts, confirm, progress bar, pager, editor, styling",
+  "help-formatting": "HelpFormatter, usage line, wrapping of help text",
+  "shell-completion": "tab completion for Bash, Zsh and Fish",
+  "testing": "CliRunner and its captured output",
+  "streams-utils": "echo, open_file, standard streams, argument expansion"
+}

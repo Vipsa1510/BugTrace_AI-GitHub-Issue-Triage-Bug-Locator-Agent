@@ -1,0 +1,11 @@
+{
+  "issue_id": "click-3019",
+  "title": "Extra space is printed when prompt_suffix is empty",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "terminal-ui",
+  "target_file": null,
+  "reason": "No matching code was found.",
+  "confidence": "low",
+  "evidence": []
+}

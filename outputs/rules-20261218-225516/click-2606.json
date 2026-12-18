@@ -1,0 +1,15 @@
+{
+  "issue_id": "click-2606",
+  "title": "Forcing color has no effect on Windows",
+  "category": "platform",
+  "severity": "medium",
+  "component": "terminal-ui",
+  "target_file": "src/click/utils.py",
+  "reason": "Highest search score (10).",
+  "confidence": "low",
+  "evidence": [
+    "src/click/utils.py:219 def echo(",
+    "commit 5b1624bf fix color handling in test runner (#2729) | src/click/testing.py, tests/test_testing.py",
+    "commit d83868ae test runner handles color on windows | src/click/testing.py, tests/test_testing.py"
+  ]
+}

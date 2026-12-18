@@ -1,0 +1,13 @@
+{
+  "issue_id": "demo-a5179f90",
+  "title": "AttributeError when generating documentation for a custom ParamType",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "param-types",
+  "target_file": "src/click/core.py",
+  "reason": "The report indicates that the `to_info_dict` function within `src/click/core.py` (line 3762) is raising an AttributeError when called during documentation generation for a custom `ParamType`. This function is the one that needs to be fixed to handle the situation correctly.",
+  "confidence": "high",
+  "evidence": [
+    "src/click/core.py:3762 def to_info_dict(self) -> dict[str, t.Any]:"
+  ]
+}

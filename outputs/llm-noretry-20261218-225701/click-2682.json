@@ -1,0 +1,13 @@
+{
+  "issue_id": "click-2682",
+  "title": "Text printed to stderr is missing from the test result",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "terminal-ui",
+  "target_file": "src/click/testing.py",
+  "reason": "The report indicates that `print(",
+  "confidence": "high",
+  "evidence": [
+    "src/click/testing.py:203 def stderr(self) -> str:"
+  ]
+}

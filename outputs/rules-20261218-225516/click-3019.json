@@ -1,0 +1,14 @@
+{
+  "issue_id": "click-3019",
+  "title": "Extra space is printed when prompt_suffix is empty",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "terminal-ui",
+  "target_file": "src/click/termui.py",
+  "reason": "Highest search score (20).",
+  "confidence": "low",
+  "evidence": [
+    "src/click/termui.py:83 def prompt(",
+    "src/click/termui.py:194 def confirm("
+  ]
+}

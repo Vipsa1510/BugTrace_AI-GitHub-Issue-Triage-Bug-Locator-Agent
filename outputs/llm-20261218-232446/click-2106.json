@@ -1,0 +1,15 @@
+{
+  "issue_id": "click-2106",
+  "title": "open_file fails for Path(\"-\")",
+  "category": "wrong_behavior",
+  "severity": "medium",
+  "component": "streams-utils",
+  "target_file": "src/click/utils.py",
+  "reason": "The report indicates that `click.open_file` raises a `FileNotFoundError` when given the path \"-\". This function is defined in `src/click/utils.py` (line 335), and the issue is directly related to how it handles the path \"-\".",
+  "confidence": "high",
+  "evidence": [
+    "src/click/utils.py:335 def open_file(",
+    "commit 05b795c9 Fix copy-paste errors in `click.style()` | src/click/termui.py, tests/test_utils.py",
+    "commit 9f620f72 Add check for WIN in _tempfilepager finally block to prevent file in use error on windows | src/click/_termui_impl.py"
+  ]
+}

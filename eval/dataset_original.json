@@ -1,0 +1,257 @@
+[
+  {
+    "id": "click-2703",
+    "title": "zsh completion still misbehaving in the presence of `:`",
+    "body": "<!--\r\nThis issue tracker is a tool to address bugs in Click itself. Please use\r\nPallets Discord or Stack Overflow for questions about your own code.\r\n\r\nReplace this comment with a clear outline of what the bug is.\r\n-->\r\n\r\n<!--\r\nDescribe how to replicate the bug.\r\n\r\nInclude a minimal reproducible example that demonstrates the bug.\r\nInclude the full traceback if there was an exception.\r\n-->\r\n\r\nGiven `foo` containing:\r\n\r\n```python\r\n#!/usr/bin/env python3\r\nfrom click.shell_completion import CompletionItem\r\nimport click\r\n\r\nclass Foo(click.ParamType):\r\n    def convert(self, value, param, ctx):\r\n        return value\r\n\r\n    def shell_complete(self, ctx, param, incomplete):\r\n        return [\r\n            CompletionItem(value=value, help=\"adsf\") for value in \r\n            [\"baz:quux\", \"spam:eggs\"]\r\n        ]\r\n\r\n@click.command()\r\n@click.argument(\"foo\", type=Foo())\r\ndef main(foo):\r\n    print(foo)\r\n```\r\n\r\nand running shell completion generation, followed by attempting to complete the command (indicated via `<Tab>`, produces:\r\n\r\n```\r\n\u2299  PATH=$PWD:/Users/Julian/.local/share/virtualenvs/bowtie/bin/:$PATH\r\n\u2299  eval \"$(_FOO_COMPLETE=zsh_source ./foo)\"                                                                                                                                                                                                                                                                         \r\n\u2299  foo <Tab>\r\nbaz   -- quux:adsf\r\nspam  -- eggs:adsf\r\n```\r\n\r\nrather than the expected:\r\n\r\n```\r\nbaz:quux   -- adsf\r\nspam:eggs -- adsf\r\n```\r\n\r\n<!--\r\nDescribe the expected behavior that should have happened but didn't.\r\n-->\r\n\r\nThis seems to be a regression on #1812.\r\n\r\nThe fix mentioned there (of \"fake escaping\" the colons via `.replace(\":\", \"\\\\:\")` seems to work.\r\n\r\nEnvironment:\r\n\r\n- Python version:\r\n\r\n```\r\n\u2299  python --version                                                                                                                                                                                                                                                                                                 julian@Airm\r\nPython 3.11.9\r\n```\r\n\r\n- Click version:\r\n\r\n```\r\n\u2299  python -m pip show click                                                                                                                                                                                                                                                                                         julian@Airm\r\nName: click\r\nVersion: 8.1.7\r\nSummary: Composable command line interface toolkit\r\nHome-page: https://palletsprojects.com/p/click/\r\nAuthor: \r\nAuthor-email: \r\nLicense: BSD-3-Clause\r\nLocation: /Users/julian/.dotfiles/.local/share/virtualenvs/bowtie/lib/python3.11/site-packages\r\nRequires: \r\nRequired-by: rich-click, trogon, virtue\r\n```",
+    "base_commit": "565f36d5bc4a15d304337b749e113fb4477b1843",
+    "expected": {
+      "category": "wrong_behavior",
+      "severity": "medium",
+      "component": "shell-completion",
+      "target_file": "src/click/shell_completion.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2703",
+      "fix_commit": "a1235aacb1be55dc66ddcfefbf64dec44b6ab54d",
+      "fix_commit_url": "https://github.com/pallets/click/commit/a1235aacb1be55dc66ddcfefbf64dec44b6ab54d"
+    }
+  },
+  {
+    "id": "click-2336",
+    "title": "`expose_value=false` causes crash when auto-completing.",
+    "body": "setting `expose_value=false` for an argument causes crash when auto-completing.\r\n\r\nTo replicate:\r\n\r\n```python\r\n# example.py\r\nimport click\r\n\r\n@click.command\r\n@click.argument('a', expose_value=False)\r\ndef main():\r\n    pass\r\n\r\nmain()\r\n```\r\n\r\n```\r\n$ _EXAMPLE_PY_COMPLETE=zsh_complete COMP_CWORD=1 COMP_WORDS=\"BUG \" python example.py BUG\r\n```\r\n\r\nyou should get something like the following\r\n``` bash\r\n  File \"/home/amir/projects/click/bug\", line 13, in <module>\r\n    gogo()\r\n  File \"/home/amir/projects/click/src/click/core.py\", line 1130, in __call__\r\n    return self.main(*args, **kwargs)\r\n  File \"/home/amir/projects/click/src/click/core.py\", line 1050, in main\r\n    self._main_shell_completion(extra, prog_name, complete_var)\r\n  File \"/home/amir/projects/click/src/click/core.py\", line 1125, in _main_shell_completion\r\n    rv = shell_complete(self, ctx_args, prog_name, complete_var, instruction)\r\n  File \"/home/amir/projects/click/src/click/shell_completion.py\", line 49, in shell_complete\r\n    echo(comp.complete())\r\n  File \"/home/amir/projects/click/src/click/shell_completion.py\", line 291, in complete\r\n    completions = self.get_completions(args, incomplete)\r\n  File \"/home/amir/projects/click/src/click/shell_completion.py\", line 272, in get_completions\r\n    obj, incomplete = _resolve_incomplete(ctx, args, incomplete)\r\n  File \"/home/amir/projects/click/src/click/shell_completion.py\", line 575, in _resolve_incomplete\r\n    if _is_incomplete_argument(ctx, param):\r\n  File \"/home/amir/projects/click/src/click/shell_completion.py\", line 439, in _is_incomplete_argument\r\n    value = ctx.params[param.name]\r\nKeyError: 'a'\r\n```\r\n\r\nI think the correct behavior is that nothing should happen or some thing should be printed to stdout. but it shouldn't crash\r\n\r\nEnvironment:\r\n\r\n- Python version: 3.10\r\n- Click version: main",
+    "base_commit": "549947111c4af2191dd4b245e1de2c25d20c36d6",
+    "expected": {
+      "category": "crash",
+      "severity": "high",
+      "component": "shell-completion",
+      "target_file": "src/click/shell_completion.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2336",
+      "fix_commit": "4cf7c6cdb10e441da775b4a3a7ee55caec83249e",
+      "fix_commit_url": "https://github.com/pallets/click/commit/4cf7c6cdb10e441da775b4a3a7ee55caec83249e"
+    }
+  },
+  {
+    "id": "click-3019",
+    "title": "click.prompt and click.confirm argument prompt_suffix no longer works when suffix is empty",
+    "body": "After #1836 and #2093 were merged the behavior of the `prompt_suffix` argument in the `click.prompt` and `click.confirm` functions changed.\n\n# Before these changes in click version 7.1.2\n\nPrior to the #1836 and #2093 PRs when an empty `prompt_suffix` was passed, no suffix was applied to the prompt.\n\nHere's how `prompt` used to behave\n\n```python\n>>> import click\n>>> click.prompt(\"test\", prompt_suffix=\"\")\ntestfoo\n'foo'\n>>> click.prompt(\"test\", prompt_suffix=\" \")\ntest foo\n'foo'\n```\n\nNotice that when a `prompt_suffix of `\"\"` is passed, there is no suffix after the prompt text of `test`. This is illustrated by how the text typed by the user (in this case `foo`) displays immediately after the prompt without a space character.\n\n# Current behavior in click 8.0.0 and newer\n\n```python\n>>> import click\n>>> click.prompt(\"test\", prompt_suffix=\"\")\ntest foo\n'foo'\n>>> click.prompt(\"test\", prompt_suffix=\" \")\ntest foo\n'foo'\n```\n\nNotice now that if you tell `prompt` to use no suffix, it still applies a space character suffix.\n\nThis is because the fixes in #1836 and #2093 presumes that the last character of the prompt is a space character. It then [`rstrip`s the space character and adds the space character back in](https://github.com/pallets/click/pull/1836/files#diff-1f88635ce1d1f86bb7f9de29ef053bf8fc628a13530d1d2c6a69d0ad637e32cdR130-R133). This doesn't work if the last character of the prompt is not a space character though.\n\nThis matters because it makes it impossible to do prompts like the following example\n\n# Example\n\n```python\nimport click\nclick.prompt(\"What IP address would you like? : 192.168.1.\", prompt_suffix=\"\")\n```\n\nThis would have the user enter the last octet of an IP and make it clear that they can only set something within the displayed subnet. The problem is that the resulting display looks like this\n\n```\nWhat IP address would you like? : 192.168.1. 123\n```\n\n# Note\n\nThe fixes in these two PRs can't just be reverted because the `readline` behavior that inspired them still exists.\n\nEnvironment:\n\n- Python version: 3.13\n- Click version: 8.0.3\n",
+    "base_commit": "a8b41c077b225c30921a78190507a463a20ebb1b",
+    "expected": {
+      "category": "wrong_behavior",
+      "severity": "low",
+      "component": "terminal-ui",
+      "target_file": "src/click/termui.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/3019",
+      "fix_commit": "812b8000f79c1fbb747a2de5114fc74515558857",
+      "fix_commit_url": "https://github.com/pallets/click/commit/812b8000f79c1fbb747a2de5114fc74515558857"
+    }
+  },
+  {
+    "id": "click-2092",
+    "title": "click.confirm does not cooperate with readline",
+    "body": "This follows on from #665.\r\n\r\nConsider this code again, using `click.confirm` instead of `click.prompt`:\r\n\r\n```python\r\nimport click, readline\r\nclick.confirm(\"Input\")\r\n```\r\n- Type anything then backspace\r\n    - **Actual behaviour:** the entire line is erased\r\n    - **Expected behaviour:** only the entered character is erased\r\n- Type return only\r\n    - **Actual behaviour:** no newline is printed to the terminal (a following `click.echo()` or `print()` will appear to be ignored)\r\n    - **Expected behaviour:** a newline is printed to the terminal\r\n\r\nThe solution from PR #1836 seems to work in the case of `click.confirm` as well:\r\n\r\n```python\r\n    while True:\r\n        try:\r\n            # Write the prompt separately so that we get nice\r\n            # coloring through colorama on Windows\r\n            echo(prompt.rstrip(\" \"), nl=False, err=err)\r\n            value = visible_prompt_func(\" \").lower().strip()\r\n```\r\n\r\nEnvironment:\r\n\r\n- Python version: 3.8.10\r\n- Click version: 8.0.1\r\n",
+    "base_commit": "3737511d399d3910ce65450358f3bde065acf8f1",
+    "expected": {
+      "category": "wrong_behavior",
+      "severity": "low",
+      "component": "terminal-ui",
+      "target_file": "src/click/termui.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2092",
+      "fix_commit": "f31d564ff26532151b6e45f2be163ceea247a440",
+      "fix_commit_url": "https://github.com/pallets/click/commit/f31d564ff26532151b6e45f2be163ceea247a440"
+    }
+  },
+  {
+    "id": "click-2606",
+    "title": "click.echo does not force colors on Windows with color=True",
+    "body": "Using `click.echo(click.style(\"Foo\", fg=\"red\"), color=True)` on Windows will not print \"Foo\" in red if the output is not a terminal that supports colors, so it seems that `color=True` is ignored on Windows.\r\n\r\nHere is an example code to reproduce the bug:\r\n```\r\nimport click\r\n\r\n\r\ndef main():\r\n    test_txt = \"click_echo.txt\"\r\n    with open(test_txt, \"w\") as f:\r\n        click.secho(\"Without setting color\", file=f, fg=\"red\")\r\n        click.secho(\"With color=False\", file=f, fg=\"red\", color=False)\r\n        click.secho(\"With color=True\", file=f, fg=\"red\", color=True)\r\n\r\n    click.echo(f\"Check the contents of {test_txt}\")\r\n\r\n\r\nif __name__ == \"__main__\":\r\n    main()\r\n```\r\nAfter running it on Linux the third line of `click_echo.txt` will contain the ANSI color codes but on Windows all three lines will be the same (the behavior is the same if `echo` prints on the console and the script output is redirected to a file)\r\n\r\nEnvironment:\r\n\r\n- Python version: 3.9\r\n- Click version: 8.1.7\r\n",
+    "base_commit": "53f14d3ac4791718f259531dec3433e04a6e45ce",
+    "expected": {
+      "category": "platform",
+      "severity": "medium",
+      "component": "streams-utils",
+      "target_file": "src/click/utils.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2606",
+      "fix_commit": "afc86c748c214939e2293ec00879d85293bcd9fa",
+      "fix_commit_url": "https://github.com/pallets/click/commit/afc86c748c214939e2293ec00879d85293bcd9fa"
+    }
+  },
+  {
+    "id": "click-2195",
+    "title": "windows argument expansion is failing with a regex parsing error",
+    "body": "I'm using pipenv to run pytest which is calling into click and attempting to expand arguments and failing.\r\n\r\nThe command I'm running in context is\r\n```text\r\npipenv run pytest tests/test_thing.py::test_something[e-a]\r\n```\r\nbut it can replicated without using pipenv or pytest and produce the same exception. \r\n\r\nRunning\r\n```python\r\nfrom click.utils import _expand_args\r\n_expand_args(['tests/test_thing.py::test_something[e-a]'])\r\n```\r\nresults in\r\n```text\r\n  File \"C:\\Users\\xxx\\.virtualenvs\\xxx-3g_HEZBh\\lib\\site-packages\\click\\utils.py\", line 572, in _expand_args\r\n    matches = glob(arg, recursive=glob_recursive)\r\n  File \"C:\\Program Files\\Python39\\lib\\glob.py\", line 22, in glob\r\n    return list(iglob(pathname, recursive=recursive))\r\n  File \"C:\\Program Files\\Python39\\lib\\glob.py\", line 75, in _iglob\r\n    for name in glob_in_dir(dirname, basename, dironly):\r\n  File \"C:\\Program Files\\Python39\\lib\\glob.py\", line 86, in _glob1\r\n    return fnmatch.filter(names, pattern)\r\n  File \"C:\\Program Files\\Python39\\lib\\fnmatch.py\", line 58, in filter\r\n    match = _compile_pattern(pat)\r\n  File \"C:\\Program Files\\Python39\\lib\\fnmatch.py\", line 52, in _compile_pattern\r\n    return re.compile(res).match\r\n  File \"C:\\Program Files\\Python39\\lib\\re.py\", line 252, in compile\r\n    return _compile(pattern, flags)\r\n  File \"C:\\Program Files\\Python39\\lib\\re.py\", line 304, in _compile\r\n    p = sre_compile.compile(pattern, flags)\r\n  File \"C:\\Program Files\\Python39\\lib\\sre_compile.py\", line 764, in compile\r\n    p = sre_parse.parse(p, flags)\r\n  File \"C:\\Program Files\\Python39\\lib\\sre_parse.py\", line 948, in parse\r\n    p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)\r\n  File \"C:\\Program Files\\Python39\\lib\\sre_parse.py\", line 443, in _parse_sub\r\n    itemsappend(_parse(source, state, verbose, nested + 1,\r\n  File \"C:\\Program Files\\Python39\\lib\\sre_parse.py\", line 834, in _parse\r\n    p = _parse_sub(source, state, sub_verbose, nested + 1)\r\n  File \"C:\\Program Files\\Python39\\lib\\sre_parse.py\", line 443, in _parse_sub\r\n    itemsappend(_parse(source, state, verbose, nested + 1,\r\n  File \"C:\\Program Files\\Python39\\lib\\sre_parse.py\", line 598, in _parse\r\n    raise source.error(msg, len(this) + 1 + len(that))\r\nre.error: bad character range e-a at position 35\r\n```\r\n\r\nExpected behavior - if expansion fails, treat it as an empty glob match. Something like this but without the bare except catch.\r\n```python\r\ndef _expand_args(args):\r\n    from glob import glob\r\n\r\n    out = []\r\n\r\n    for arg in args:\r\n        if user:\r\n            arg = os.path.expanduser(arg)\r\n\r\n        if env:\r\n            arg = os.path.expandvars(arg)\r\n\r\n        try:\r\n            matches = glob(arg, recursive=glob_recursive)\r\n        except:\r\n            matches = []\r\n\r\n        if not matches:\r\n            out.append(arg)\r\n        else:\r\n            out.extend(matches)\r\n\r\n    return out\r\n```\r\n\r\nEnvironment:\r\n\r\n- Python version: 3.9.7\r\n- Click version: 8.0.3\r\n",
+    "base_commit": "deb1f0e1d736774ae17ce423ba452de937ffa402",
+    "expected": {
+      "category": "crash",
+      "severity": "high",
+      "component": "streams-utils",
+      "target_file": "src/click/utils.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2195",
+      "fix_commit": "3699bcccbad2073e307837a8f8d389bf2530f871",
+      "fix_commit_url": "https://github.com/pallets/click/commit/3699bcccbad2073e307837a8f8d389bf2530f871"
+    }
+  },
+  {
+    "id": "click-2682",
+    "title": "Revisiting stderr flush in CLIRunner",
+    "body": "This bug is described in detail at https://github.com/pallets/click/issues/2647 and https://github.com/pallets/click/issues/2636.  I've read through those issues and am not convinced the current behavior is accurate or beneficial.\r\n\r\nFrom: https://github.com/pallets/click/issues/2636#issuecomment-1826891936\r\n\r\n> This isn't a bug. When using print in general, you have to flush to be sure all output is sent to stderr. That's one of the reasons Click provides echo instead.\r\n\r\nFrom: https://github.com/pallets/click/issues/2647#issuecomment-1846440749\r\n\r\n> Another way to put it is: you need to explain why your suggested behavior is correct. It's certainly different than current, but that doesn't mean it's more correct.\r\n\r\n> What I know is that stdout is flushed, and stderr isn't. I don't know why that's the case, but I do know that this is the behavior I've encountered all over the place, and if I want stderr to show up at a specific time I need to flush manually. This is what click.echo does automatically. If what I know and click's test runner's current behavior is incorrect, then you need to show me sources that explain why. Otherwise, it would just mean we're hiding the actual behavior of the calls you're making.\r\n\r\nI believe the current behavior of not flushing stderr is wrong because it results in semantics during testing that aren't present during a normal run of the command.  Take:\r\n\r\n```python\r\nimport sys\r\n\r\nimport click\r\nfrom click.testing import CliRunner\r\n\r\n\r\n@click.command()\r\ndef cli():\r\n    print(\"to stdout\")\r\n    print(\"to stderr\", file=sys.stderr)\r\n\r\n\r\ndef test_cli():\r\n    runner = CliRunner(mix_stderr=False)\r\n    result = runner.invoke(cli, (), catch_exceptions=False)\r\n\r\n    assert result.stdout.strip() == \"to stdout\"\r\n    assert result.stderr.strip() == \"to stderr\"\r\n\r\n\r\nif __name__ == \"__main__\":\r\n    cli()\r\n```\r\n\r\n\r\nIf you run this through a normal Python execution, you will __always__ get \"to stdout\" and \"to stderr\" on the console.  If there were times when \"to stderr\" were not printed to the console, it would be a bug in Python.  If I don't care when the output comes through, only that it shows up by the time the process has exited, then I don't need to take any extra steps.\r\n\r\nHowever, if I run the test, its possible the second assert fails even though the first assert will always pass.  Additionally, I'd have to add a `sys.stderr.flush()` at the end of cli() but only to get the tests to pass.  It would never be needed when running the program in a normal Python process.  Furthermore, its basically impossible to add the flush only during testing because of where the flush() is needed in the current code.\r\n\r\nFrom: https://github.com/pallets/click/issues/2647#issuecomment-1846430069\r\n\r\n> You're welcome to use print to stderr, you just have to remember to flush in that case. Stdout is flushed, stderr isn't. That's true regardless of if you're using click.\r\n\r\n> If we flush for you during tests, that's hiding the bug, not fixing it.\r\n\r\nAs I demonstrated in the code above, my program works just fine when ran normally.  There is no bug.  The tests only fail because invoke() is not matching the expected semantics of a normal execution of a click command in a Python process.\r\n\r\nIt would only be flushing at the end of an invoke, which matches what Python does at the end of program execution.  Therefore, I'm not sure I grok the resistance to adding this flush.  Its not a performance issue.  Its not a correctness issue.  Its not a backwards compatibility issue.  There are three issues now raised because of the unexpected behavior and countless other people have likely ran into it that didn't comment or raise a new issue.  So why not add it?  What's the downside?\r\n",
+    "base_commit": "b7cf06970e40a3144eb963ff34ed7c38934afb40",
+    "expected": {
+      "category": "wrong_behavior",
+      "severity": "medium",
+      "component": "testing",
+      "target_file": "src/click/testing.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2682",
+      "fix_commit": "f3a4363d1e8383df496adb31f2a6ed037f85380c",
+      "fix_commit_url": "https://github.com/pallets/click/commit/f3a4363d1e8383df496adb31f2a6ed037f85380c"
+    }
+  },
+  {
+    "id": "click-2168",
+    "title": "`ParamType` missing `name` errors on `to_info_dict`",
+    "body": "When calling `to_info_dict` on a `ParamType` instance which doesn't have a `name` attribute, an exception is raised. While this is a bug in the downstream code, only `to_info_dict` is affected, so the bug often goes unnoticed.\r\n\r\n```py3\r\nclass TestType(click.ParamType):\r\n    pass\r\n\r\nTestType().to_info_dict()\r\n```\r\n\r\n```\r\n>       return {\"param_type\": param_type, \"name\": self.name}\r\nE       AttributeError: 'TestType' object has no attribute 'name'\r\n\r\nsrc/click/types.py:66: AttributeError\r\n```\r\n\r\nIt would be nice to have some sort of reasonable fallback. I've put coded such possibility at https://github.com/pallets/click/compare/main...phy1729:fix-ParamType-no-name . I also fixed where the docs neglected to specify `name` in an example.\r\n\r\nEnvironment:\r\n\r\n- Python version: Python 3.9.9\r\n- Click version: 8.0.3\r\n",
+    "base_commit": "19be092b6db4e4300e31906498e354ec0adf870c",
+    "expected": {
+      "category": "crash",
+      "severity": "high",
+      "component": "param-types",
+      "target_file": "src/click/types.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2168",
+      "fix_commit": "e0033315510510acdba14e880a361ccca091fb4b",
+      "fix_commit_url": "https://github.com/pallets/click/commit/e0033315510510acdba14e880a361ccca091fb4b"
+    }
+  },
+  {
+    "id": "click-2697",
+    "title": "Broken message about invalid argument value for template \"File ... is a directory\"",
+    "body": "**User Actions**\r\n```sh\r\nmkdir $'my\\ndir'\r\nmy-tool $'my\\ndir'\r\n```\r\n\r\n**Expected Output**\r\n```\r\nInvalid value for 'PATH': File 'my\\ndir' is a directory.\r\n```\r\n\r\n\r\n**Actual Output**\r\n```\r\nInvalid value for 'PATH': File 'my\r\ndir' is a directory.\r\n```\r\n\r\n\r\n**Code**\r\n```python\r\nfrom pathlib import Path\r\nfrom typing import Annotated\r\n\r\nimport typer\r\n\r\n\r\ndef main(path: Annotated[Path, typer.Argument(dir_okay=False)]) -> None:\r\n    pass\r\n\r\n\r\nif __name__ == '__main__':\r\n    typer.run(main)\r\n```\r\n\r\n**Cause**\r\nYou clearly forgot `!r` on [this](https://github.com/pallets/click/blob/f8857cb03268b5b952b88b2acb3e11d9f0f7b6e4/src/click/types.py#L896) line and are using quotes instead.\r\n\r\nJust compare these lines in [click.types](https://github.com/pallets/click/blob/f8857cb03268b5b952b88b2acb3e11d9f0f7b6e4/src/click/types.py#L870-L928):\r\n```python\r\n_(\"{name} {filename!r} does not exist.\").format(\r\n_(\"{name} {filename!r} is a file.\").format(\r\n_(\"{name} '{filename}' is a directory.\").format(\r\n_(\"{name} {filename!r} is not readable.\").format(\r\n_(\"{name} {filename!r} is not writable.\").format(\r\n_(\"{name} {filename!r} is not executable.\").format(\r\n```\r\n",
+    "base_commit": "e88c11239971d309744fd3f9139259f64787f45a",
+    "expected": {
+      "category": "wrong_behavior",
+      "severity": "low",
+      "component": "param-types",
+      "target_file": "src/click/types.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2697",
+      "fix_commit": "3f91d2154ebc47651f0cd9798250a03821473521",
+      "fix_commit_url": "https://github.com/pallets/click/commit/3f91d2154ebc47651f0cd9798250a03821473521"
+    }
+  },
+  {
+    "id": "click-2106",
+    "title": "`open_file` doesn't handle `Path(\"-\")`",
+    "body": "If `click.Path(allow_dash=True, path_type=pathlib.Path)` is used, it can return `pathlib.Path(\"-\")`. Open file only checks `filename == \"-\"`. If `pathlib.Path(\"-\")` is passed, it will cause a file named `\"-\"` to be opened instead of a standard stream.",
+    "base_commit": "41f5b7a7967bb65910e8837bd4e8542a18feec6c",
+    "expected": {
+      "category": "crash",
+      "severity": "high",
+      "component": "streams-utils",
+      "target_file": "src/click/_compat.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2106",
+      "fix_commit": "df114b1eb791dfa1175d138f3a2108bba9bca080",
+      "fix_commit_url": "https://github.com/pallets/click/commit/df114b1eb791dfa1175d138f3a2108bba9bca080"
+    }
+  },
+  {
+    "id": "click-2674",
+    "title": "echo_via_pager with generators leaves terminal in broken state",
+    "body": "# Steps to reproduce\r\n\r\nRun the following test case:\r\n```\r\nimport click\r\n\r\ndef output_generator():\r\n    counter = 0\r\n    while True:\r\n        yield \"this is a line of output\\n\"\r\n        if counter == 1024:\r\n            click.echo(\"kaboom\", err=True)\r\n            click.get_current_context().exit(0)\r\n        counter += 1\r\n\r\n@click.command\r\ndef kaboom():\r\n    click.echo_via_pager(output_generator)\r\n\r\nif __name__ == \"__main__\":\r\n    kaboom()\r\n```\r\n\r\nAttempt to use the terminal afterwards\r\n\r\n# Expected result\r\n\r\nA working terminal.\r\n\r\n# Actual behavior\r\n\r\nNewlines and output are obscured.  Commands may be entered, but they are not displayed.\r\n\r\n# Workaround\r\n\r\nRun the `reset` command after the command terminates.\r\n\r\nEnvironment:\r\n\r\nReproducible on OS X and Ubuntu (x86_64):\r\n\r\n```\r\n$ sw_vers\r\nProductName:            macOS\r\nProductVersion:         14.3.1\r\nBuildVersion:           23D60\r\n```\r\n- Python version: 3.11.2\r\n- Click version: 8.1.7\r\n\r\n```\r\n# cat /etc/lsb-release\r\nDISTRIB_ID=Ubuntu\r\nDISTRIB_RELEASE=22.04\r\nDISTRIB_CODENAME=jammy\r\nDISTRIB_DESCRIPTION=\"Ubuntu 22.04.3 LTS\"\r\n```\r\n- Python version: 3.10.12\r\n- Click version: 8.1.7\r\n\r\n",
+    "base_commit": "2cabbe3175026695210fe0bf9b179fd62d52634f",
+    "expected": {
+      "category": "crash",
+      "severity": "high",
+      "component": "terminal-ui",
+      "target_file": "src/click/_termui_impl.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2674",
+      "fix_commit": "3b06e0b75aaa68533c7fbd4f89053309f2e4ed8a",
+      "fix_commit_url": "https://github.com/pallets/click/commit/3b06e0b75aaa68533c7fbd4f89053309f2e4ed8a"
+    }
+  },
+  {
+    "id": "click-3360",
+    "title": "Empty output from `HelpFormatter.write_usage` for a program without arguments",
+    "body": "If no `args` are passed to `HelpFormatter.write_usage`, the Usage line is not printed.\n\n### Reproduction\n\n```python\nimport click\n\nf = click.HelpFormatter()\nf.write_usage(\"program\")\nprint(f.getvalue())\n```\n<!--\nDescribe how to replicate the bug.\n\nInclude a minimal reproducible example that demonstrates the bug.\nInclude the full traceback if there was an exception.\n-->\n\n### Expected output\n```\nUsage: program\n```\n\n### Actual output\n(an empty line)\n\n### Environment\n\n- Python version: 3.12.3\n- Click version: 8.3.1\n\n### Additional information\n\nWe use `click` for a CLI program with interactive mode. We are about to use `click.HelpFormatter` to print help for internal commands, some of which do not accept any arguments (`exit`, for example).",
+    "base_commit": "7c99ebe23b931f27562d926814423cce85fd9766",
+    "expected": {
+      "category": "wrong_behavior",
+      "severity": "medium",
+      "component": "help-formatting",
+      "target_file": "src/click/formatting.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/3360",
+      "fix_commit": "0551bf53588ae87f462d336f24f853a156fefe3a",
+      "fix_commit_url": "https://github.com/pallets/click/commit/0551bf53588ae87f462d336f24f853a156fefe3a"
+    }
+  },
+  {
+    "id": "click-1903",
+    "title": "argument with nargs=-1 and envvar ignores values from command line",
+    "body": "Since click 8.0, the value(s) provided on the command line for a nargs=-1 argument are ignored if the argument has `envvar` set.\r\n\r\nExample:\r\n\r\n```python\r\n#!/usr/bin/env python\r\nimport click\r\n\r\n@click.command()\r\n@click.argument(\"foo\", nargs=-1, envvar=\"FOO\")\r\ndef cli(foo):\r\n    click.echo(foo)\r\n\r\nif __name__ == \"__main__\":\r\n    cli()\r\n```\r\n\r\n```\r\n$ ./clickbug arg1 arg2\r\n()\r\n```\r\n\r\n\r\nWhen arguments are passed on the command line, the `foo` value remains empty. Removing the `envvar` option makes it work again. Values from the environment variable are picked up, though. Reverting to `click<8` also fixes the problem.\r\n\r\nThe cause of the bug is possibly [here](https://github.com/pallets/click/commit/3d3ea9c64420fd8978a41ce8b4db3ac2d245849c#diff-948f9e0cc733616a6b18aa152ac6703e819fec61dd752d1efa40e5736c3bdce7): The incoming `value` (which at this point still contains the correct arguments) is overwritten with `None` if `nargs` is -1 and the argument has an envvar set.\r\n\r\nEnvironment:\r\n\r\n- Python version: 3.8.5\r\n- Click version: 8.0.0\r\n",
+    "base_commit": "6c9179c93435853bd7bd6fde2b0609641fb2df5c",
+    "expected": {
+      "category": "wrong_behavior",
+      "severity": "medium",
+      "component": "parser",
+      "target_file": "src/click/parser.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/1903",
+      "fix_commit": "83af9bb52ef2d6865fb2d4543e45b59fd7108f0a",
+      "fix_commit_url": "https://github.com/pallets/click/commit/83af9bb52ef2d6865fb2d4543e45b59fd7108f0a"
+    }
+  },
+  {
+    "id": "click-2500",
+    "title": "Empty string default values are not displayed",
+    "body": "If an option has a default value of `\"\"`, the `show_default` option does not display anything. \r\n\r\nReproducible example:\r\n```\r\nimport click\r\n\r\n@click.group()\r\ndef test_cli() -> None:\r\n    pass \r\n\r\n\r\n@test_cli.command(help=\"Test CLI\")\r\n@click.option(\"--test_value\", type=str, default=\"\", show_default=True)\r\ndef test_function(\r\n    test_value: str\r\n) -> None:\r\n    print(test_value)\r\n\r\n\r\n@click.group()\r\ndef cli() -> None:\r\n    pass\r\n\r\n\r\ncli.add_command(test_cli)\r\ncli()\r\n```\r\n\r\nExpected to see a default displayed. Actual behavior:\r\n<img width=\"653\" alt=\"image\" src=\"https://user-images.githubusercontent.com/53453358/235223998-5e387b8b-45ac-41bd-af56-59ac177991fc.png\">\r\n\r\nEnvironment:\r\n\r\n- Python version: 3.11.3\r\n- Click version: 8.0.3\r\n",
+    "base_commit": "c021f05c838c1d0401ebc340d1de9b663c7fb578",
+    "expected": {
+      "category": "wrong_behavior",
+      "severity": "low",
+      "component": "command-core",
+      "target_file": "src/click/core.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2500",
+      "fix_commit": "61f8101f4e0d02cb902ef17853fa35ad88185265",
+      "fix_commit_url": "https://github.com/pallets/click/commit/61f8101f4e0d02cb902ef17853fa35ad88185265"
+    }
+  },
+  {
+    "id": "click-2331",
+    "title": "`version_option` module name and package name are not equivalent",
+    "body": "<!--\r\nThis issue tracker is a tool to address bugs in Click itself. Please use\r\nPallets Discord or Stack Overflow for questions about your own code.\r\n\r\nReplace this comment with a clear outline of what the bug is.\r\n-->\r\n\r\n<!--\r\nDescribe how to replicate the bug.\r\n\r\nInclude a minimal reproducible example that demonstrates the bug.\r\nInclude the full traceback if there was an exception.\r\n-->\r\n\r\n<!--\r\nDescribe the expected behavior that should have happened but didn't.\r\n-->\r\n\r\nEnvironment:\r\n\r\n- Python version: 3.8\r\n- Click version: 8.1\r\n\r\nThe click.version_option uses the module name to get the package version :\r\nhttps://github.com/pallets/click/blob/08f71b08e2b7ee9b1ea27daf6d3040999fc68551/src/click/decorators.py#L410-L417\r\n\r\nBut module name and package name are not always equivalent. This could be crash when the module name not the same as the package name, eg. https://github.com/open-mmlab/mim/pull/152\r\n",
+    "base_commit": "916883afad450c0c9bbc4212817900949131adbd",
+    "expected": {
+      "category": "crash",
+      "severity": "high",
+      "component": "decorators",
+      "target_file": "src/click/decorators.py"
+    },
+    "source": {
+      "issue": "https://github.com/pallets/click/issues/2331",
+      "fix_commit": "bec59289d8cf9b9b4010642b2fee483e5f8eeefc",
+      "fix_commit_url": "https://github.com/pallets/click/commit/bec59289d8cf9b9b4010642b2fee483e5f8eeefc"
+    }
+  }
+]
